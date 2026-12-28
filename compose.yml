@@ -1,0 +1,20 @@
+services:
+  xray-proxy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      UUID: de04add9-5c68-8bab-950c-08cd5320df18
+      VMESS_WSPATH: /vmess
+      VLESS_WSPATH: /vless
+    expose:
+      - "80"
+    # برای تست مستقیم روی سیستم محلی می‌توانید خط زیر را از حالت کامنت خارج کنید:
+    # ports:
+    #   - "8080:80"
+    restart: always
+
+x-uffizzi:
+  ingress:
+    service: xray-proxy
+    port: 80
